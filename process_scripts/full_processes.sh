@@ -107,32 +107,32 @@ run_step() {
     fi
 }
 
-# # -----------------------------------------------------------------------------
-# # Step 1: Build FASTA files
-# # -----------------------------------------------------------------------------
-# run_step "build_fas_files" \
-#     python "${SCRIPT_DIR}/build_fas_files.py" \
-#         --root_dir    "${ROOT_DIR}" \
-#         --input_path  "${INPUT_PATH}" \
-#         --out_dir     "${OUT_DIR}"
+# -----------------------------------------------------------------------------
+# Step 1: Build FASTA files
+# -----------------------------------------------------------------------------
+run_step "build_fas_files" \
+    python "${SCRIPT_DIR}/build_fas_files.py" \
+        --root_dir    "${ROOT_DIR}" \
+        --input_path  "${INPUT_PATH}" \
+        --out_dir     "${OUT_DIR}"
 
-# # -----------------------------------------------------------------------------
-# # Step 2: Build sequence clusters (MMSeqs2)
-# # -----------------------------------------------------------------------------
-# run_step "build_seq_clsts" \
-#     python "${SCRIPT_DIR}/build_seq_clsts.py" \
-#         --input_dir   "${OUT_DIR}" \
-#         --method     mmseqs2
+# -----------------------------------------------------------------------------
+# Step 2: Build sequence clusters (MMSeqs2)
+# -----------------------------------------------------------------------------
+run_step "build_seq_clsts" \
+    python "${SCRIPT_DIR}/build_seq_clsts.py" \
+        --input_dir   "${OUT_DIR}" \
+        --method     mmseqs2
 
-# # -----------------------------------------------------------------------------
-# # Step 3: Build HDF5 files
-# # -----------------------------------------------------------------------------
-# run_step "build_hdf5_files" \
-#     python "${SCRIPT_DIR}/build_hdf5_files_ic.py" \
-#         --root_dir  "${ROOT_DIR}" \
-#         --out_dir   "${OUT_DIR}" \
-#         --id_mapping_file "${OUT_DIR}/id_mapping.txt" \
-#         --n_threads "${THREADS}"
+# -----------------------------------------------------------------------------
+# Step 3: Build HDF5 files
+# -----------------------------------------------------------------------------
+run_step "build_hdf5_files" \
+    python "${SCRIPT_DIR}/build_hdf5_files_ic.py" \
+        --root_dir  "${ROOT_DIR}" \
+        --out_dir   "${OUT_DIR}" \
+        --id_mapping_file "${OUT_DIR}/id_mapping.txt" \
+        --n_threads "${THREADS}"
 
 # -----------------------------------------------------------------------------
 # Step 4: Cluster

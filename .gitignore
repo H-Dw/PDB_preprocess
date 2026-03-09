@@ -1,0 +1,7 @@
+*.log
+
+processed_*/
+
+mmcif_files/
+preprocessed_pdb/
+pdb_*
